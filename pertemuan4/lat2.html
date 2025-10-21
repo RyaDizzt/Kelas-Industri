@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Menghitung Pembelian Produk</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4ff;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .form-box, .output-box {
+            width: 300px;
+        }
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #333;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            margin-top: 18px;
+            cursor: pointer;
+            font-size: 15px;
+            padding: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .output-box {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid #ddd;
+        }
+        .status-proses {
+            color: orange;
+            font-weight: bold;
+        }
+        .status-sudah {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Form Input -->
+        <div class="form-box">
+            <h2>Input Data Produk</h2>
+            <label>Nama Barang</label>
+            <input type="text" id="namaBarang" placeholder="Masukkan nama barang">
+
+            <label>Kode Barang</label>
+            <input type="text" id="kodeBarang" placeholder="Masukkan kode barang">
+
+            <label>Kategori</label>
+            <input type="text" id="kategori" placeholder="Masukkan kategori">
+
+            <label>Harga Barang</label>
+            <input type="number" id="hargaBarang" placeholder="Masukkan harga barang">
+
+            <label>Jumlah Barang</label>
+            <input type="number" id="jumlahBarang" placeholder="Masukkan jumlah barang">
+
+            <label>Diskon</label>
+            <input type="number" id="diskon" placeholder="Masukkan diskon">
+
+            <label>Status</label>
+            <select id="status">
+                <option value="Proses">Proses</option>
+                <option value="Sudah Bayar">Sudah Bayar</option>
+            </select>
+
+            <button onclick="hitung()">Hitung</button>
+        </div>
+
+        <!-- Output -->
+        <div class="output-box" id="output">
+            <h2>Output</h2>
+            <p>Data hasil perhitungan akan muncul di sini...</p>
+        </div>
+    </div>
+
+    <script>
+        function hitung() {
+            let nama = document.getElementById("namaBarang").value;
+            let kode = document.getElementById("kodeBarang").value;
+            let kategori = document.getElementById("kategori").value;
+            let harga = parseInt(document.getElementById("hargaBarang").value);
+            let jumlah = parseInt(document.getElementById("jumlahBarang").value);
+            let diskonInput = parseInt(document.getElementById("diskon").value) || 0;
+            let status = document.getElementById("status").value;
+
+            if (isNaN(harga) || isNaN(jumlah) || !nama || !kode || !kategori) {
+                alert("Mohon isi semua data dengan benar!");
+                return;
+            }
+
+            let totalHarga = harga * jumlah;
+            let diskon = diskonInput;
+
+            // Jika diskon kosong, hitung otomatis
+            if (diskonInput === 0 && harga >= 10000000) {
+                diskon = 500000 * jumlah;
+            }
+
+            let hargaSetelahDiskon = totalHarga - diskon;
+
+            let statusClass = status === "Proses" ? "status-proses" : "status-sudah";
+
+            document.getElementById("output").innerHTML = `
+                <h2>Output</h2>
+                <p><strong>Nama Barang:</strong> ${nama}</p>
+                <p><strong>Kode Barang:</strong> ${kode}</p>
+                <p><strong>Kategori:</strong> ${kategori}</p>
+                <p><strong>Harga Barang:</strong> Rp ${harga.toLocaleString()}</p>
+                <p><strong>Jumlah Barang:</strong> ${jumlah}</p>
+                <p><strong>Total Harga:</strong> Rp ${totalHarga.toLocaleString()}</p>
+                <p><strong>Diskon:</strong> Rp ${diskon.toLocaleString()}</p>
+                <p><strong>Harga Setelah Diskon:</strong> Rp ${hargaSetelahDiskon.toLocaleString()}</p>
+                <p><strong>Status:</strong> <span class="${statusClass}">${status}</span></p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

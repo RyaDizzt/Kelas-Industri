@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Buku</title>
+</head>
+<body>
+    <h2>Daftar Buku :</h2>
+    <ul id="list">
+        <li>Buku Bindo</li>
+        <li>Buku Bingg</li>
+    </ul>
+
+    <button onclick="tambahBuku()">Tambah</button>
+    <input type="text" id="name" placeholder="masukan nama">
+
+    <script>
+        function tambahBuku(){
+            const nextBuku = document.createElement("li");
+            nextBuku.textContent = "Buku MTK";
+            document.getElementById("list").appendChild(nextBuku);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Pembelian Produk</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #ebf0ff;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --white: #ffffff;
+            --blue-gradient: linear-gradient(135deg, #1a237e 0%, #64b5f6 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--blue-gradient);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .container:hover {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: var(--primary-light);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.3);
+            outline: none;
+            background-color: var(--white);
+        }
+        
+        .form-control::placeholder {
+            color: #6c7a92;
+            opacity: 0.7;
+        }
+        
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(67, 97, 238, 0.2);
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .output {
+            margin-top: 30px;
+            padding: 20px;
+            background: var(--primary-light);
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .output p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .output b {
+            color: var(--primary-dark);
+        }
+        
+        .status-proses {
+            color: var(--warning);
+            font-weight: bold;
+            background-color: rgba(248, 150, 30, 0.1);
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        .status-bayar {
+            color: var(--success);
+            font-weight: bold;
+            background-color: rgba(76, 201, 240, 0.1);
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        .total-highlight {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+        
+        .input-icon {
+            position: relative;
+        }
+        
+        .input-icon i {
+            position: absolute;
+            right: 15px;
+            top: 42px;
+            color: var(--primary);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 5px;
+            color: var(--primary);
+            cursor: help;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 14px;
+            font-weight: normal;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container animate__animated animate__fadeIn">
+        <h2 class="animate__animated animate__fadeInDown"><i class="fas fa-calculator"></i> Hitung Pembelian Produk</h2>
+        
+        <div class="form-group">
+            <label for="namaBarang">Nama Barang</label>
+            <div class="input-icon">
+                <input type="text" id="namaBarang" class="form-control" placeholder="Masukkan nama barang">
+                <i class="fas fa-box"></i>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="kodeBarang">Kode Barang</label>
+            <div class="input-icon">
+                <input type="text" id="kodeBarang" class="form-control" placeholder="Masukkan kode barang">
+                <i class="fas fa-barcode"></i>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="kategori">Kategori</label>
+            <div class="input-icon">
+                <input type="text" id="kategori" class="form-control" placeholder="Masukkan kategori barang">
+                <i class="fas fa-tags"></i>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="harga">Harga Barang (Rp)
+                <span class="tooltip">
+                    <i class="fas fa-info-circle"></i>
+                    <span class="tooltiptext">Harga per unit produk</span>
+                </span>
+            </label>
+            <div class="input-icon">
+                <input type="number" id="harga" class="form-control" placeholder="Masukkan harga barang">
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="jumlah">Jumlah Barang</label>
+            <div class="input-icon">
+                <input type="number" id="jumlah" class="form-control" placeholder="Masukkan jumlah barang">
+                <i class="fas fa-calculator"></i>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" class="form-control">
+                <option value="proses">Proses</option>
+                <option value="sudah bayar">Sudah Bayar</option>
+            </select>
+        </div>
+        
+        <button onclick="hitungPembelian()" class="btn animate__animated animate__pulse animate__infinite animate__slower">
+            <i class="fas fa-calculator"></i> Hitung Pembelian
+        </button>
+        
+        <div class="output" id="output" style="display: none;"></div>
+    </div>
+
+    <script>
+        function hitungPembelian() {
+            // Get input values
+            let namaBarang = document.getElementById("namaBarang").value;
+            let kodeBarang = document.getElementById("kodeBarang").value;
+            let kategori = document.getElementById("kategori").value;
+            let harga = parseInt(document.getElementById("harga").value) || 0;
+            let jumlah = parseInt(document.getElementById("jumlah").value) || 0;
+            let status = document.getElementById("status").value;
+
+            // Validate inputs
+            if (!namaBarang || !kodeBarang || !kategori || harga <= 0 || jumlah <= 0) {
+                showError("Harap isi semua field dengan benar!");
+                return;
+            }
+
+            // Calculate discount
+            let diskon = 0;
+            if (harga >= 10000000) {
+                diskon = 500000 * jumlah;
+            }
+
+            // Calculate total
+            let subtotal = harga * jumlah;
+            let total = subtotal - diskon;
+
+            // Determine status color
+            let statusClass = status === "proses" ? "status-proses" : "status-bayar";
+            let statusIcon = status === "proses" ? "fa-spinner" : "fa-check-circle";
+
+            // Format currency
+            const formatRupiah = (number) => {
+                return new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 0
+                }).format(number);
+            };
+
+            // Show output with animation
+            let output = document.getElementById("output");
+            output.style.display = "block";
+            output.classList.add("animate__animated", "animate__fadeIn");
+            
+            output.innerHTML = `
+                <h3 style="margin-bottom: 15px; color: var(--primary);">
+                    <i class="fas fa-receipt"></i> Detail Pembelian
+                </h3>
+                <p><b><i class="fas fa-box"></i> Nama Barang:</b> ${namaBarang}</p>
+                <p><b><i class="fas fa-barcode"></i> Kode Barang:</b> ${kodeBarang}</p>
+                <p><b><i class="fas fa-tags"></i> Kategori:</b> ${kategori}</p>
+                <hr style="margin: 10px 0; border-color: rgba(67, 97, 238, 0.2);">
+                <p><b><i class="fas fa-money-bill-wave"></i> Harga Satuan:</b> ${formatRupiah(harga)}</p>
+                <p><b><i class="fas fa-calculator"></i> Jumlah:</b> ${jumlah}</p>
+                <p><b><i class="fas fa-percentage"></i> Diskon:</b> ${formatRupiah(diskon)}</p>
+                <p class="total-highlight"><b><i class="fas fa-coins"></i> Total Bayar:</b> ${formatRupiah(total)}</p>
+                <hr style="margin: 10px 0; border-color: rgba(67, 97, 238, 0.2);">
+                <p><b><i class="fas ${statusIcon}"></i> Status:</b> <span class="${statusClass}">${status}</span></p>
+            `;
+
+            // Scroll to output
+            output.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showError(message) {
+            let output = document.getElementById("output");
+            output.style.display = "block";
+            output.classList.add("animate__animated", "animate__headShake");
+            output.innerHTML = `
+                <div style="color: var(--danger);">
+                    <i class="fas fa-exclamation-triangle"></i> <b>Error:</b> ${message}
+                </div>
+            `;
+            
+            // Remove animation class after it completes
+            setTimeout(() => {
+                output.classList.remove("animate__headShake");
+            }, 1000);
+        }
+
+        // Add input validation
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.parentElement.classList.add('animate__animated', 'animate__pulse');
+                setTimeout(() => {
+                    this.parentElement.parentElement.classList.remove('animate__animated', 'animate__pulse');
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

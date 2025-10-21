@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Suit Jempol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+        
+        .game-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #5a67d8;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .score-item {
+            text-align: center;
+        }
+        
+        .score-label {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 0.5rem;
+        }
+        
+        .score-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #5a67d8;
+        }
+        
+        .choices {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+        }
+        
+        .choice-btn {
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            font-size: 3rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .choice-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .choice-btn:active {
+            transform: translateY(2px);
+        }
+        
+        .game-result {
+            margin: 2rem 0;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .choices-display {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+        
+        .player-choice, .computer-choice {
+            text-align: center;
+        }
+        
+        .choice-label {
+            font-size: 1rem;
+            color: #718096;
+            margin-bottom: 0.5rem;
+        }
+        
+        .choice-icon {
+            font-size: 4rem;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .result-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            transition: all 0.5s ease;
+        }
+        
+        .win {
+            background: #c6f6d5;
+            color: #2f855a;
+        }
+        
+        .lose {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        
+        .draw {
+            background: #feebc8;
+            color: #c05621;
+        }
+        
+        .reset-btn {
+            background: #5a67d8;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .reset-btn:hover {
+            background: #4c51bf;
+            transform: translateY(-2px);
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Game Suit Sederhana</h1>
+        
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-label">Menang</div>
+                <div class="score-value" id="winScore">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Seri</div>
+                <div class="score-value" id="drawScore">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Kalah</div>
+                <div class="score-value" id="loseScore">0</div>
+            </div>
+        </div>
+        
+        <div class="choices">
+            <button class="choice-btn" onclick="playGame('gunting')">✌️</button>
+            <button class="choice-btn" onclick="playGame('batu')">✊</button>
+            <button class="choice-btn" onclick="playGame('kertas')">✋</button>
+        </div>
+        
+        <div class="game-result">
+            <div class="choices-display">
+                <div class="player-choice">
+                    <div class="choice-label">Pilihanmu</div>
+                    <div class="choice-icon" id="playerIcon">❓</div>
+                </div>
+                <div class="computer-choice">
+                    <div class="choice-label">Komputer</div>
+                    <div class="choice-icon" id="computerIcon">❓</div>
+                </div>
+            </div>
+            <div class="result-text" id="resultText" style="display: none;"></div>
+        </div>
+        
+        <button class="reset-btn" onclick="resetGame()">Reset Skor</button>
+    </div>
+
+    <script>
+        const choices = {
+            'gunting': { icon: '✌️', beats: 'kertas' },
+            'batu': { icon: '✊', beats: 'gunting' },
+            'kertas': { icon: '✋', beats: 'batu' }
+        };
+        
+        let scores = {
+            win: 0,
+            draw: 0,
+            lose: 0
+        };
+
+        function playGame(playerChoice) {
+            const computerChoice = Object.keys(choices)[Math.floor(Math.random() * 3)];
+            
+            document.getElementById('playerIcon').textContent = choices[playerChoice].icon;
+            document.getElementById('computerIcon').textContent = choices[computerChoice].icon;
+            
+            document.getElementById('computerIcon').classList.add('shake');
+            setTimeout(() => {
+                document.getElementById('computerIcon').classList.remove('shake');
+            }, 500);
+            
+            let result, resultClass;
+            if (playerChoice === computerChoice) {
+                result = 'Seri!';
+                resultClass = 'draw';
+                scores.draw++;
+            } else if (choices[playerChoice].beats === computerChoice) {
+                result = 'Kamu Menang!';
+                resultClass = 'win';
+                scores.win++;
+            } else {
+                result = 'Kamu Kalah!';
+                resultClass = 'lose';
+                scores.lose++;
+            }
+            
+            const resultText = document.getElementById('resultText');
+            resultText.textContent = result;
+            resultText.className = 'result-text ' + resultClass + ' fade-in';
+            resultText.style.display = 'block';
+            
+            updateScores();
+        }
+        
+        function updateScores() {
+            document.getElementById('winScore').textContent = scores.win;
+            document.getElementById('drawScore').textContent = scores.draw;
+            document.getElementById('loseScore').textContent = scores.lose;
+        }
+        
+        function resetGame() {
+            scores = { win: 0, draw: 0, lose: 0 };
+            updateScores();
+            
+            document.getElementById('playerIcon').textContent = '❓';
+            document.getElementById('computerIcon').textContent = '❓';
+            document.getElementById('resultText').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
